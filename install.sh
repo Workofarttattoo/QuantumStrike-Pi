@@ -61,24 +61,28 @@ sudo apt install -y \
 echo ""
 echo "[5/7] Installing QuantumStrike modules..."
 sudo mkdir -p /opt/quantumstrike
-sudo cp -r quantum_engine /opt/quantumstrike/
-sudo cp -r ai_reasoner /opt/quantumstrike/
-sudo cp -r stealth_engine /opt/quantumstrike/
+sudo cp quantum_engine.py /opt/quantumstrike/
+sudo cp ai_reasoner.py /opt/quantumstrike/
+sudo cp stealth_engine.py /opt/quantumstrike/
 sudo cp -r tools /opt/quantumstrike/
 
 # Make tools executable
-sudo chmod +x /opt/quantumstrike/tools/*/bin/*
+sudo chmod +x /opt/quantumstrike/tools/*
 
 echo ""
-echo "[6/7] Setting up system service..."
-sudo cp quantumstrike.service /etc/systemd/system/
-sudo systemctl daemon-reload
-sudo systemctl enable quantumstrike
+echo "[6/7] Setting up PATH..."
+# Skip systemd service for now - can be added later
 
 echo ""
 echo "[7/7] Configuring environment..."
-echo 'export PATH="/opt/quantumstrike/tools/bin:$PATH"' >> ~/.bashrc
+echo 'export PATH="/opt/quantumstrike/tools:$PATH"' >> ~/.bashrc
 echo 'export QUANTUMSTRIKE_HOME="/opt/quantumstrike"' >> ~/.bashrc
+
+# Create symlinks for easy access
+sudo ln -sf /opt/quantumstrike/tools/quantumnmap /usr/local/bin/quantumnmap
+sudo ln -sf /opt/quantumstrike/tools/qfuzz /usr/local/bin/qfuzz
+sudo ln -sf /opt/quantumstrike/tools/quantumcrack /usr/local/bin/quantumcrack
+sudo ln -sf /opt/quantumstrike/tools/qrecon /usr/local/bin/qrecon
 
 echo ""
 echo "========================================="
@@ -86,11 +90,21 @@ echo "✅ Installation Complete!"
 echo "========================================="
 echo ""
 echo "Next steps:"
-echo "1. Reboot: sudo reboot"
-echo "2. Start service: sudo systemctl start quantumstrike"
-echo "3. Run first scan: quantumnmap --help"
+echo "1. Reload shell: source ~/.bashrc"
+echo "2. Test installation: quantumnmap --help"
+echo "3. Run AI demo: qrecon --demo"
 echo ""
-echo "Documentation: /opt/quantumstrike/docs/"
+echo "Available tools:"
+echo "  • quantumnmap - Quantum-enhanced port scanner"
+echo "  • qfuzz - Polymorphic web fuzzer"
+echo "  • quantumcrack - Grover's algorithm password cracker"
+echo "  • qrecon - AI-guided reconnaissance"
+echo ""
+echo "Python modules:"
+echo "  • quantum_engine.py - Core quantum algorithms"
+echo "  • ai_reasoner.py - LLM-based attack planning"
+echo "  • stealth_engine.py - IDS/IPS evasion"
+echo ""
 echo "Support: echo@aios.is | 725-224-2617"
 echo ""
 echo "⚠️  REMEMBER: Only use on authorized targets!"
